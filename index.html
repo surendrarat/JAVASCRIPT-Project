@@ -8,6 +8,37 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  
+  <main class="container">
+    <section class="profile-card">
+      <h1 id="profile-name">Surendar</h1>
+      <h2 id="profile-role">fullstack Developer</h2>
+      <p id="profile-boi">Learning to build useful web application.</p>
+      <p id="profile-status">Available for projects</p>
+
+      <div class="action">
+        <button id="edit-btn">Edit profile</button>
+        <button id="status-btn">change status</button>
+        <button id="reset-btn">Reset button</button>
+      </div>
+
+    </section>
+
+
+    <section id="edit-panel" hidden>
+        <h3>Edit your profile</h3>
+
+        <label for="name-input">Name</label>
+        <input id="name-input" type="text">
+
+        <label for="role-input">Job title</label>
+        <input id="role-input" type="text">
+
+        <label for="bio-input">Description</label>
+        <textarea id="bio-input"></textarea>
+
+        <button id="save-btn">Save changes</button>
+      </section>
+      
+  </main>
 </body>
 </html>
