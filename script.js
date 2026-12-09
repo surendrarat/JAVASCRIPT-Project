@@ -1,45 +1,35 @@
+ const profile={
+  name:"Surendar",
+  role:"frontend Developer",
+  bio:"learning to build useful web applications.",
+  available:true
+ };
 
-// profile data 
+ // Now we select the html element 
 
-const profile  ={
-  name: "Surendar",
-  role: "fullstack Developer",
-  bio :"Learning to build useful web application.",
-  available: true
-};
+ const profileName=document.getElementById("profileName");
+ const profileRole=document.getElementById("profileRole");
+ const profileBio=document.getElementById("profileBio");
+ const profileStatus=document.getElementById("profileStatus");
 
-// Select HTML element
-const nameElement=document.querySelector("#profile-name");
-const roleElement=document.querySelector("#profile-role");
-const bioElement=document.querySelector("#profile-bio");
-const statusElement=document.querySelector("#profile-status");
+ const editBtn=document.getElementById("editBtn");
+ const editPanel=document.getElementById("editPanel");
 
-const editPanel = document.querySelector("#edit-panel");
+ const nameInput=document.getElementById("nameInput");
+ const roleInput=document.getElementById("roleInput");
+ const bioInput=document.getElementById("bioInput");
 
-const nameInput = document.querySelector("#name-input");
-const roleInput = document.querySelector("#role-input");
-const bioInput = document.querySelector("#bio-input");
+ const saveBtn=document.getElementById("saveBtn");
+ const statusBtn=document.getElementById("statusBtn");
+ const resetBtn=document.getElementById("resetBtn");
 
-// Create render function 
 
-function renderprofile(){
-  profile.name ="Dev";
-  profile.role="backend developer"
-  profile.bio="Build user friendly website"
+ function renderProfile(){
+  profileName.textContent=profile.name;
+  profileRole.textContent=profile.role;
+  profileBio.textContent=profile.bio;
+ }
 
-  if(Available ==true){
-  console.log("Available for projects");
-}
-else {
-  console.log("not available for project");
-}
-}
+ renderProfile()
 
-// Edit button
-const editbutton= document.querySelector("#edit-btn");
-
-editbutton.addEventListener("click" , () 
-{
-  const editPro= document.querySelector("#edit-panel");
-  
-})
+ 
