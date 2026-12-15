@@ -118,3 +118,21 @@ button:hover {
         width: 100%;
     }
 }
+
+#taskList li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+#taskList li button {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+#taskList li button:last-child {
+    background: #dc2626;
+}
+
+#taskList li button:last-child:hover {
+    background: #b91c1c;
+}
