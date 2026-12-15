@@ -15,14 +15,47 @@ const listItem = document.createElement("li");
 // listItem.textContent="Learn JavaScript";
 // taskList.append(listItem);
 
-function renderTasks() {
-  taskList.innerHTML="";
-  tasks.forEach((task) => {
-    const taskItem = document.createElement("li");
-    taskItem.textContent = task.text;
-    taskList.append(taskItem);
-  });
+ function renderTasks() {
+    taskList.innerHTML = "";
+
+    tasks.forEach(task => {
+        const taskItem = document.createElement("li");
+
+        // Task text
+        const taskText = document.createElement("span");
+        taskText.textContent = task.text;
+
+        // Complete button
+        const completeBtn = document.createElement("button");
+        completeBtn.textContent = task.completed ? "Undo" : "Complete";
+
+      completeBtn.addEventListener("click" , function(){
+        task.completed=!task.completed;
+        renderTasks();
+      });
+
+        // Delete button
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.addEventListener("click" ,function(){
+          const updatedTasks=tasks.filter(item=>item.id !==task.id);
+          tasks.push(...updatedTasks);
+        })
+
+        // Completed styling
+        if (task.completed) {
+            taskText.classList.add("completed");
+        }
+
+        // Add elements to task item
+        taskItem.append(taskText, completeBtn, deleteBtn);
+
+        // Add task item to webpage
+        taskList.append(taskItem);
+    });
 }
+
 
 renderTasks();
 
@@ -31,7 +64,7 @@ renderTasks();
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
 
-taskForm.addEventListener("submit", function(event) {
+taskForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const taskText = taskInput.value.trim();
@@ -42,10 +75,9 @@ taskForm.addEventListener("submit", function(event) {
   tasks.push({
     id: Date.now(),
     text: taskText,
-    completed: false
+    completed: false,
   });
 
   taskInput.value = "";
   renderTasks();
 });
-
