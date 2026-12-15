@@ -4,21 +4,19 @@ const tasks = [
   { id: 3, text: "Build Smart TO-DO App", completed: false },
 ];
 
-console.table(tasks);
-
 tasks.push({ id: 4, text: "Practice JavaScript Arrays", completed: false });
 
-console.table(tasks);
-
 const taskList = document.getElementById("taskList");
-const listItem = document.createElement("li");
+const taskCount = document.getElementById("taskCount");
 // listItem.textContent="Learn JavaScript";
 // taskList.append(listItem);
 
- function renderTasks() {
-    taskList.innerHTML = "";
 
-    tasks.forEach(task => {
+function renderTasks() {
+    taskList.innerHTML = "";
+taskCount.textContent = `Total tasks: ${tasks.length}`;
+    tasks.forEach((task) => {
+
         const taskItem = document.createElement("li");
 
         // Task text
@@ -29,32 +27,36 @@ const listItem = document.createElement("li");
         const completeBtn = document.createElement("button");
         completeBtn.textContent = task.completed ? "Undo" : "Complete";
 
-      completeBtn.addEventListener("click" , function(){
-        task.completed=!task.completed;
-        renderTasks();
-      });
+        completeBtn.addEventListener("click", function () {
+            task.completed = !task.completed;
+            renderTasks();
+        });
 
         // Delete button
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
 
-        deleteBtn.addEventListener("click" ,function(){
-          const updatedTasks=tasks.filter(item=>item.id !==task.id);
-          tasks.push(...updatedTasks);
-        })
+      deleteBtn.addEventListener("click", function () {
+    const updatedTasks = tasks.filter(
+        (item) => item.id !== task.id
+    );
+
+    tasks.splice(0, tasks.length, ...updatedTasks);
+
+    renderTasks();
+});
 
         // Completed styling
         if (task.completed) {
             taskText.classList.add("completed");
         }
 
-        // Add elements to task item
+        // Add elements
         taskItem.append(taskText, completeBtn, deleteBtn);
-
-        // Add task item to webpage
         taskList.append(taskItem);
     });
 }
+
 
 
 renderTasks();
