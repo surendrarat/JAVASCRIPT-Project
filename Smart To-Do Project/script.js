@@ -82,7 +82,7 @@ taskCount.textContent = `Total tasks: ${tasks.length}`;
         }
 
         // Add elements
-        taskItem.append(taskText, completeBtn, deleteBtn);
+        taskItem.append(taskText, completeBtn,editBtn, deleteBtn);
         taskList.append(taskItem);
     });
 
