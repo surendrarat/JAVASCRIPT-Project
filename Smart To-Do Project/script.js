@@ -32,6 +32,36 @@ taskCount.textContent = `Total tasks: ${tasks.length}`;
             renderTasks();
         });
 
+
+        // Edit button
+        const editBtn=document.createElement("button")
+        editBtn.textContent="Edit";
+
+        editBtn.addEventListener("click" ,function() {
+          const newText =prompt("Enter updated task:");
+
+          if(newText===null){
+            return ;
+          }
+
+          const updatedText=newText.trim();
+
+          if(updatedText===""){
+            alert("Task cannot be empty!");
+            return;
+          }
+
+          const selectedTask=tasks.find(function(item) {
+            return item.id===task.id;
+          });
+
+          if(selectedTask){
+            selectedTask.text=updatedText;
+          }
+
+          renderTasks();
+        });
+
         // Delete button
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
@@ -55,6 +85,15 @@ taskCount.textContent = `Total tasks: ${tasks.length}`;
         taskItem.append(taskText, completeBtn, deleteBtn);
         taskList.append(taskItem);
     });
+
+    const completedTasks=tasks.filter(function(task) {
+      return task.completed===true;
+    });
+
+    const pendingTasks=tasks.filter(function(task) {
+      return task.completed===false;
+    });
+    taskCount.textContent=`Total: ${tasks.length} | Completed: ${completedTasks.length} | Pending: ${pendingTasks.length}`;
 }
 
 
