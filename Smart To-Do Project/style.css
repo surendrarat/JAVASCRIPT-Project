@@ -136,3 +136,15 @@ button:hover {
 #taskList li button:last-child:hover {
     background: #b91c1c;
 }
+
+.filter-buttons{
+    display:flex;
+    gap:10px;
+    margin-bottom: 20px;
+    flex-wrap:wrap;
+}
+
+.filter-buttons button {
+    flex: 1;
+    min-width: 90px;
+}
